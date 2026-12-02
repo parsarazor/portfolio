@@ -1,67 +1,94 @@
 export const profile = {
   name: "Parsa Mohammadi Heragh",
-  role: "Aspiring Go (Golang) Backend Software Engineer",
-  tagline: "Final-year CS Student at Islamic Azad University of Tabriz (IAUT) · Graduation 2027",
+  role: "Backend Software Engineer — Go & Distributed Systems",
+  valueProp:
+    "Building reliable, observable backend services in Go. Open to Backend Engineering internships & junior roles (Remote / On-site).",
   location: "Tabriz, Iran",
   email: "parsamohamadi@proton.me",
-  footerLinks: [
-    { short: "gh", label: "GitHub", href: "https://github.com/parsarazor" },
-    { short: "x", label: "X", href: "https://x.com/parsamohamedi" },
-    { short: "mail", label: "Email", href: "mailto:parsamohamadi@proton.me" },
-  ],
-  skills: [
-    "Go (Golang)",
-    "C",
-    "C++",
-    "Python",
-    "PostgreSQL",
-    "Redis",
-    "Docker",
-    "Docker Compose",
-    "gRPC",
-    "RabbitMQ",
-    "Protocol Buffers (buf)",
-    "OpenTelemetry",
-    "Prometheus",
-    "golang-migrate",
-    "Distributed Systems patterns",
-  ],
+  github: "https://github.com/parsarazor",
+  linkedin: "https://www.linkedin.com/in/parsamohammadiheragh",
+  x: "https://x.com/parsamohamedi",
+  resumeUrl: "/resume.pdf",
 } as const;
 
-export type TimelineItem = {
-  marker: string;
+export type Project = {
+  slug?: string;
   title: string;
-  subtitle?: string;
-  description: string;
-  tags?: readonly string[];
-  href?: string;
+  summary: string;
+  results?: readonly string[];
+  techStack: readonly string[];
+  architecture?: readonly string[];
+  bullets?: readonly string[];
+  href: string;
 };
 
-export const projects: readonly TimelineItem[] = [
+export const projects: readonly Project[] = [
   {
-    marker: "Project",
+    slug: "distributed-job-scheduler",
     title: "Distributed Job Scheduler",
-    subtitle: "Multi-tenant background job scheduler",
-    description:
-      "Multi-tenant job scheduling system in Go. Jobs are claimed with PostgreSQL row locking and published reliably through the transactional outbox pattern to RabbitMQ; services talk over gRPC and are instrumented with OpenTelemetry.",
-    tags: ["Go", "gRPC", "RabbitMQ", "PostgreSQL", "Row locking", "Transactional outbox", "OpenTelemetry"],
+    summary:
+      "Reliable at-least-once execution for multi-tenant background jobs in Go: no lost jobs when workers crash, no dual-write failures between the database and the broker, no zombie workers overwriting live state.",
+    results: ["[INSERT_THROUGHPUT]", "[INSERT_P99_LATENCY]", "[INSERT_RECOVERY_TEST]"],
+    techStack: ["Go", "gRPC", "PostgreSQL", "RabbitMQ", "OpenTelemetry", "Docker"],
+    architecture: [
+      "Row locking (FOR UPDATE SKIP LOCKED)",
+      "Transactional outbox",
+      "Fencing tokens & leases",
+      "Multi-tenant admission quotas",
+    ],
     href: "https://github.com/parsarazor/Distributed-Job-Scheduler",
   },
   {
-    marker: "Project",
     title: "URL Shortener",
-    subtitle: "project-A",
-    description: "URL shortening service written in Go, with Redis for caching and PostgreSQL for persistent storage.",
-    tags: ["Go", "Redis", "PostgreSQL"],
+    summary:
+      "RESTful URL shortener in Go built around hexagonal architecture (ports & adapters): domain use cases stay isolated from HTTP, database, and security adapters.",
+    bullets: [
+      "Concurrency-safe short codes: the database unique index catches collisions and generation retries with a new code",
+      "JWT authentication, bcrypt password hashing, role-based access control",
+      "Per-IP rate limiting on public redirect and credential endpoints",
+      "Click tracking with automated unit and integration tests",
+    ],
+    results: ["[INSERT_BENCHMARK]"],
+    techStack: ["Go", "Fiber", "PostgreSQL", "GORM", "JWT", "Docker"],
     href: "https://github.com/parsarazor/project-A",
   },
 ];
 
-export const education: readonly TimelineItem[] = [
+export type EducationItem = {
+  marker: string;
+  title: string;
+  subtitle?: string;
+  details?: readonly string[];
+};
+
+export const education: readonly EducationItem[] = [
   {
-    marker: "2027",
+    marker: "Expected 2027",
     title: "B.Sc. in Computer Science",
-    subtitle: "Islamic Azad University of Tabriz (IAUT) · Expected graduation 2027",
-    description: "Final year of the undergraduate Computer Science program.",
+    subtitle: "Islamic Azad University of Tabriz (IAUT)",
+    details: [
+      "Relevant Coursework: Data Structures, Algorithms, Operating Systems, Database Systems, Computer Networks, Theory of Computation, Artificial Intelligence, Linear Algebra",
+      "GPA: [INSERT_GPA]",
+    ],
   },
 ];
+
+export type SkillGroup = {
+  title: string;
+  skills: readonly string[];
+};
+
+export const skillGroups: readonly SkillGroup[] = [
+  { title: "Languages", skills: ["Go (primary)", "Python", "C", "C++"] },
+  { title: "Data & Messaging", skills: ["PostgreSQL", "Redis", "RabbitMQ"] },
+  { title: "APIs & RPC", skills: ["gRPC", "Protocol Buffers (buf)", "REST"] },
+  { title: "Infrastructure & Observability", skills: ["Docker", "Linux", "Git", "OpenTelemetry", "Prometheus"] },
+];
+
+export const footerLinks = [
+  { label: "GitHub", href: "https://github.com/parsarazor" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/parsamohammadiheragh" },
+  { label: "Email", href: "mailto:parsamohamadi@proton.me" },
+  { label: "X", href: "https://x.com/parsamohamedi" },
+  { label: "Resume PDF", href: "/resume.pdf" },
+] as const;

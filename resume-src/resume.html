@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Parsa Mohammadi Heragh — Resume</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 210mm; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 9.4pt; color: #1a1a1a; line-height: 1.5;
+    padding: 12mm 13mm 11mm 13mm;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  a { color: inherit; text-decoration: none; }
+  /* header */
+  h1 { font-size: 18pt; font-weight: 700; letter-spacing: -0.01em; }
+  .role { font-size: 10.5pt; color: #444; margin-top: 1.5mm; font-weight: 500; }
+  .contact { font-size: 8.8pt; color: #555; margin-top: 2.2mm; }
+  .contact span + span::before { content: "  ·  "; color: #aaa; }
+  .contact a { text-decoration: none; border-bottom: 0.4pt solid #bbb; }
+  /* columns */
+  .cols { display: flex; gap: 9mm; margin-top: 7mm; }
+  .side { width: 55mm; flex-shrink: 0; }
+  .main { flex-grow: 1; }
+  /* sections */
+  h2 {
+    font-size: 8.6pt; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.14em; color: #888;
+    border-bottom: 0.5pt solid #ddd; padding-bottom: 1.2mm; margin-bottom: 2.8mm;
+  }
+  section { margin-bottom: 6.5mm; }
+  .side section { margin-bottom: 6.5mm; }
+  /* main entries */
+  .entry { margin-bottom: 5.2mm; }
+  .entry:last-child { margin-bottom: 0; }
+  .entry-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .entry-title { font-size: 10.3pt; font-weight: 700; }
+  .entry-title a { border-bottom: 0.4pt solid #ccc; }
+  .entry-meta { font-size: 8.2pt; color: #777; font-style: italic; white-space: nowrap; }
+  .entry-sub { font-size: 9pt; color: #555; margin-top: 0.4mm; }
+  ul.bullets { margin-top: 1.6mm; list-style: none; }
+  ul.bullets li { padding-left: 3.8mm; position: relative; margin-bottom: 1.5mm; }
+  ul.bullets li::before { content: "–"; position: absolute; left: 0.8mm; color: #999; }
+  .tech { font-size: 8.2pt; color: #777; margin-top: 1.2mm; font-family: "SF Mono", Menlo, Consolas, monospace; }
+  /* side lists */
+  .skill-group { margin-bottom: 3.2mm; }
+  .skill-group h3 { font-size: 9pt; font-weight: 700; margin-bottom: 0.8mm; }
+  .skill-group p { color: #444; }
+  .plain-list { list-style: none; }
+  .plain-list li { margin-bottom: 2.2mm; }
+  .plain-list .li-title { font-weight: 600; font-size: 9.2pt; }
+  .plain-list .li-sub { color: #666; font-size: 8.4pt; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Parsa Mohammadi Heragh</h1>
+  <p class="role">Backend Software Engineer — Go &amp; Distributed Systems</p>
+  <p class="contact">
+    <span>Tabriz, Iran</span>
+    <span>+98 999 122 9961</span>
+    <span><a href="mailto:parsamohamadi@proton.me">parsamohamadi@proton.me</a></span>
+    <span><a href="https://github.com/parsarazor">github.com/parsarazor</a></span>
+    <span><a href="https://www.linkedin.com/in/parsamohammadiheragh">linkedin.com/in/parsamohammadiheragh</a></span>
+  </p>
+</header>
+
+<div class="cols">
+  <div class="main">
+
+    <section>
+      <h2>Profile</h2>
+      <p>Final-year Computer Science student building reliable backend services in Go — distributed systems,
+      durable messaging, concurrency control, and observability. Open to backend engineering internships
+      and junior roles (remote or on-site).</p>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <p class="entry-title"><a href="https://github.com/parsarazor/Distributed-Job-Scheduler">Distributed Job Scheduler</a></p>
+          <p class="entry-meta">github.com/parsarazor/Distributed-Job-Scheduler</p>
+        </div>
+        <p class="tech">Go · gRPC · PostgreSQL · RabbitMQ · OpenTelemetry · Docker</p>
+        <ul class="bullets">
+          <li>Multi-tenant background job system in Go with reliable at-least-once execution: jobs and audit events commit atomically, and workers never lose or double-claim work.</li>
+          <li>Prevented dual-write failures between database and broker using PostgreSQL row locking (<code>FOR UPDATE SKIP LOCKED</code>) and the transactional outbox pattern.</li>
+          <li>Protected against zombie workers and stale writes with fencing tokens and time-limited leases; failed jobs retry with exponential backoff and dead-letter after exhausting attempts.</li>
+          <li>Authenticated multi-tenant gRPC API with per-tenant admission quotas; end-to-end OpenTelemetry tracing across scheduler, broker publisher, and workers.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <p class="entry-title"><a href="https://github.com/parsarazor/project-A">URL Shortener Service</a></p>
+          <p class="entry-meta">github.com/parsarazor/project-A</p>
+        </div>
+        <p class="tech">Go · Fiber · PostgreSQL · GORM · JWT · Docker</p>
+        <ul class="bullets">
+          <li>RESTful URL shortener in Go structured with hexagonal architecture (ports &amp; adapters): domain use cases isolated from HTTP, database, and security adapters.</li>
+          <li>Concurrency-safe short-code generation: relies on the database unique index to catch collisions and retries with a new code on conflict.</li>
+          <li>JWT authentication with bcrypt password hashing and role-based access control (user/admin); per-IP rate limiting on public redirect and credential endpoints.</li>
+          <li>Click and visit tracking, automated unit and integration tests, and reproducible deployment with Docker Compose.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <p class="entry-title">B.Sc. in Computer Science — Islamic Azad University of Tabriz (IAUT)</p>
+          <p class="entry-meta">Expected 2027</p>
+        </div>
+        <p class="entry-sub"><b>Relevant Coursework:</b> Data Structures, Algorithms, Operating Systems, Database Systems,
+        Computer Networks, Theory of Computation, Artificial Intelligence, Linear Algebra</p>
+      </div>
+    </section>
+
+  </div>
+  <div class="side">
+
+    <section>
+      <h2>Skills</h2>
+      <div class="skill-group">
+        <h3>Languages</h3>
+        <p>Go (primary), Python, C, C++</p>
+      </div>
+      <div class="skill-group">
+        <h3>Data &amp; Messaging</h3>
+        <p>PostgreSQL, Redis, RabbitMQ</p>
+      </div>
+      <div class="skill-group">
+        <h3>APIs &amp; RPC</h3>
+        <p>gRPC, Protocol Buffers (buf), REST</p>
+      </div>
+      <div class="skill-group">
+        <h3>Infrastructure &amp; Observability</h3>
+        <p>Docker, Linux, Git, OpenTelemetry, Prometheus</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Certifications</h2>
+      <ul class="plain-list">
+        <li><p class="li-title">CS50x</p><p class="li-sub">Harvard University</p></li>
+        <li><p class="li-title">Go Programming</p><p class="li-sub">Quera</p></li>
+        <li><p class="li-title">Linux Fundamentals</p><p class="li-sub">Maktabkhooneh</p></li>
+        <li><p class="li-title">Python Programming</p><p class="li-sub">Maktabkhooneh</p></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Languages</h2>
+      <ul class="plain-list">
+        <li><p class="li-title">Persian</p><p class="li-sub">Native</p></li>
+        <li><p class="li-title">English</p><p class="li-sub">Professional working proficiency — IELTS Academic 6.5</p></li>
+      </ul>
+    </section>
+
+  </div>
+</div>
+
+</body>
+</html>

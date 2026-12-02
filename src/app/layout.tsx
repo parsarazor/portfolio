@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono} from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { profile } from "@/data/profile";
 import "./globals.css";
 
@@ -13,14 +13,13 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-
 export const metadata: Metadata = {
   title: "Parsa Mohammadi",
-  description: `${profile.role}. ${profile.tagline}. ${profile.location}.`,
+  description: `${profile.role}. ${profile.location}.`,
   authors: [{ name: profile.name, url: "https://github.com/parsarazor" }],
   openGraph: {
     title: profile.name,
-    description: `${profile.role}. ${profile.tagline}.`,
+    description: `${profile.role}.`,
     type: "profile",
   },
 };
