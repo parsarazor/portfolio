@@ -4,13 +4,10 @@ export const profile = {
   tagline: "Final-year CS Student at Islamic Azad University of Tabriz (IAUT) · Graduation 2027",
   location: "Tabriz, Iran",
   email: "parsamohamadi@proton.me",
-  links: [
-    { label: "GitHub", href: "https://github.com/parsarazor", display: "github.com/parsarazor" },
-    {
-      label: "LinkedIn",
-      href: "https://www.linkedin.com/in/parsamohammadiheragh",
-      display: "linkedin.com/in/parsamohammadiheragh",
-    },
+  footerLinks: [
+    { short: "gh", label: "GitHub", href: "https://github.com/parsarazor" },
+    { short: "x", label: "X", href: "https://x.com/parsamohamedi" },
+    { short: "mail", label: "Email", href: "mailto:parsamohamadi@proton.me" },
   ],
   skills: [
     "Go (Golang)",

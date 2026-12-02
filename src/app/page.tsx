@@ -97,36 +97,26 @@ export default function Home() {
         <Timeline items={education} />
       </Section>
 
-      <Section id="contact" title="Contact">
-        <dl className="grid grid-cols-[6rem_1fr] gap-y-2 text-sm">
-          <dt className="text-neutral-500">Email</dt>
-          <dd>
-            <a href={`mailto:${profile.email}`} className="text-neutral-300 hover:text-white">
-              {profile.email}
-            </a>
-          </dd>
-          {profile.links.map((link) => (
-            <div key={link.label} className="contents">
-              <dt className="text-neutral-500">{link.label}</dt>
-              <dd>
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-neutral-300 hover:text-white"
-                >
-                  {link.display}
-                </a>
-              </dd>
-            </div>
-          ))}
-          <dt className="text-neutral-500">Location</dt>
-          <dd className="text-neutral-300">{profile.location}</dd>
-        </dl>
-      </Section>
 
-      <footer className="mt-24 border-t border-neutral-900 pt-6 font-mono text-xs text-neutral-600">
-        © {new Date().getFullYear()} {profile.name}
+      <footer className="mt-24">
+        <hr className="border-0 border-t border-neutral-800/60" />
+        <ul className="mt-5 flex gap-5 font-mono text-xs">
+          {profile.footerLinks.map((link) => (
+            <li key={link.short}>
+              <a
+                href={link.href}
+                {...(link.href.startsWith("mailto:") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                aria-label={`${link.short}: ${link.label}`}
+                className="text-neutral-500 transition-colors hover:text-neutral-200"
+              >
+                {link.short}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 font-mono text-xs text-neutral-700">
+          © {new Date().getFullYear()} {profile.name}
+        </p>
       </footer>
     </main>
   );
