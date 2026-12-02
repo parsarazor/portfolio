@@ -144,6 +144,7 @@ export default function Home() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={`${link.label}: ${link.display}`}
                   className="text-neutral-300 hover:text-white"
                 >
                   {link.display}
