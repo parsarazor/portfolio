@@ -5,7 +5,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
     <section id={id} aria-labelledby={`${id}-heading`} className="mt-16">
       <h2
         id={`${id}-heading`}
-        className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-neutral-500"
+        className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-bone"
       >
         {title}
       </h2>
@@ -24,7 +24,7 @@ function Timeline({ items }: { items: readonly TimelineItem[] }) {
             className="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full border border-neutral-600 bg-neutral-950"
           />
           <p className="font-mono text-xs text-neutral-500">{item.marker}</p>
-          <h3 className="mt-1 text-base font-semibold text-neutral-100">
+          <h3 className="mt-1 text-base font-semibold text-bone">
             {item.href ? (
               <a
                 href={item.href}
@@ -68,7 +68,7 @@ export default function Home() {
   return (
     <main className="mx-auto max-w-2xl px-6 py-20 sm:py-28">
       <header>
-        <h1 className="text-3xl font-semibold tracking-tight text-neutral-50 sm:text-4xl">{profile.name}</h1>
+        <h1 className="text-3xl font-semibold tracking-tight text-bone sm:text-4xl">{profile.name}</h1>
         <p className="mt-6 text-base text-neutral-200">{profile.role}</p>
         <p className="mt-1 text-sm text-neutral-400">{profile.tagline}</p>
         <p className="mt-1 text-sm text-neutral-500">{profile.location}</p>

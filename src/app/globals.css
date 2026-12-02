@@ -2,24 +2,14 @@
 
 :root {
   --background: #0a0a0a;
-  --foreground: #e3dac9;
+  --foreground: #ededed;
   color-scheme: dark;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-neutral-50: #f6f1e7;
-  --color-neutral-100: #efe7d8;
-  --color-neutral-200: #e3dac9;
-  --color-neutral-300: #cfc1a8;
-  --color-neutral-400: #a89878;
-  --color-neutral-500: #847659;
-  --color-neutral-600: #665a44;
-  --color-neutral-700: #4e4637;
-  --color-neutral-800: #37322a;
-  --color-neutral-900: #25211c;
-  --color-neutral-950: #161310;
+  --color-bone: #e3dac9;
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
