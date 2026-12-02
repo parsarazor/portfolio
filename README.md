@@ -1,6 +1,6 @@
 # Parsa Mohammadi Heragh — Portfolio
 
-Minimalist, dark-mode portfolio/resume for **Parsa Mohammadi Heragh** (پارسا محمدی هراغ), Go backend engineer.
+Minimalist, dark-mode portfolio/resume for **Parsa Mohammadi Heragh**, Go backend engineer.
 
 Built with [Next.js](https://nextjs.org) (App Router), TypeScript and [Tailwind CSS](https://tailwindcss.com) v4. The page is fully static (prerendered at build time).
 
