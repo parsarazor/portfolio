@@ -50,7 +50,7 @@ export const projects: readonly Project[] = [
     ],
     results: ["[INSERT_BENCHMARK]"],
     techStack: ["Go", "Fiber", "PostgreSQL", "GORM", "JWT", "Docker"],
-    href: "https://github.com/parsarazor/project-A",
+    href: "https://github.com/parsarazor/url-shortener",
   },
 ];
 

@@ -128,37 +128,6 @@ export default function Home() {
         <p className="mt-2 max-w-prose text-sm leading-relaxed text-neutral-400">{profile.valueProp}</p>
         <p className="mt-2 text-sm text-neutral-500">{profile.location}</p>
 
-        <div className="mt-7 flex flex-wrap gap-2.5">
-          <a
-            href={profile.resumeUrl}
-            download
-            className="rounded-md bg-neutral-100 px-3.5 py-1.5 text-sm font-medium text-neutral-950 transition-colors hover:bg-white"
-          >
-            Download Resume (PDF)
-          </a>
-          <a
-            href={profile.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-md border border-neutral-700 px-3.5 py-1.5 text-sm text-neutral-200 transition-colors hover:border-neutral-500 hover:text-white"
-          >
-            GitHub
-          </a>
-          <a
-            href={profile.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-md border border-neutral-700 px-3.5 py-1.5 text-sm text-neutral-200 transition-colors hover:border-neutral-500 hover:text-white"
-          >
-            LinkedIn
-          </a>
-          <a
-            href={`mailto:${profile.email}`}
-            className="rounded-md border border-neutral-700 px-3.5 py-1.5 text-sm text-neutral-200 transition-colors hover:border-neutral-500 hover:text-white"
-          >
-            Email
-          </a>
-        </div>
       </header>
 
       <Section id="projects" title="Projects">
