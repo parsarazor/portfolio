@@ -5,12 +5,13 @@ export const profile = {
   location: "Tabriz, Iran",
   email: "parsamohamadi@proton.me",
   links: [
-    { label: "GitHub", href: "https://github.com/parsarazor", display: "github.com/parsarazor" },
     {
       label: "LinkedIn",
+      icon: "linkedin",
       href: "https://www.linkedin.com/in/parsamohammadiheragh",
-      display: "linkedin.com/in/parsamohammadiheragh",
+      display: "parsamohammadiheragh",
     },
+    { label: "GitHub", icon: "github", href: "https://github.com/parsarazor", display: "parsarazor" },
   ],
   skills: [
     "Go (Golang)",
