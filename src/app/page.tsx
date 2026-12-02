@@ -106,7 +106,7 @@ export default function Home() {
               <a
                 href={link.href}
                 {...(link.href.startsWith("mailto:") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
-                aria-label={link.label}
+                aria-label={`${link.short}: ${link.label}`}
                 className="text-neutral-500 transition-colors hover:text-neutral-200"
               >
                 {link.short}
