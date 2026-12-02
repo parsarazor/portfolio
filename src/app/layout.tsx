@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 
 
 export const metadata: Metadata = {
-  title: `${profile.name} — Go Backend Engineer`,
+  title: "Parsa Mohammadi",
   description: `${profile.role}. ${profile.tagline}. ${profile.location}.`,
   authors: [{ name: profile.name, url: "https://github.com/parsarazor" }],
   openGraph: {
