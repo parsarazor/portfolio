@@ -192,6 +192,7 @@ export default function Home() {
             <li key={link.label}>
               <a
                 href={link.href}
+                {...(link.href === "/resume.pdf" ? { download: true } : {})}
                 {...(link.href.startsWith("mailto:") || link.href.startsWith("/")
                   ? {}
                   : { target: "_blank", rel: "noopener noreferrer" })}
