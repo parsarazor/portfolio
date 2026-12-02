@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Vazirmatn } from "next/font/google";
+import { Geist, Geist_Mono} from "next/font/google";
 import { profile } from "@/data/profile";
 import "./globals.css";
 
@@ -13,11 +13,6 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const vazirmatn = Vazirmatn({
-  variable: "--font-vazirmatn",
-  subsets: ["arabic"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: `${profile.name} — Go Backend Engineer`,
@@ -42,7 +37,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" dir="ltr" className="dark">
-      <body className={`${geistSans.variable} ${geistMono.variable} ${vazirmatn.variable} antialiased`}>
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         {children}
       </body>
     </html>

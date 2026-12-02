@@ -69,39 +69,12 @@ export default function Home() {
     <main className="mx-auto max-w-2xl px-6 py-20 sm:py-28">
       <header>
         <h1 className="text-3xl font-semibold tracking-tight text-neutral-50 sm:text-4xl">{profile.name}</h1>
-        <p className="mt-2 text-lg text-neutral-400">
-          <bdi lang="fa" dir="rtl" className="font-fa">
-            {profile.nameFa}
-          </bdi>
-        </p>
         <p className="mt-6 text-base text-neutral-200">{profile.role}</p>
         <p className="mt-1 text-sm text-neutral-400">{profile.tagline}</p>
         <p className="mt-1 text-sm text-neutral-500">{profile.location}</p>
 
-        <nav aria-label="Contact" className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-          <a
-            href={`mailto:${profile.email}`}
-            className="text-neutral-300 underline decoration-neutral-700 underline-offset-4 hover:text-white hover:decoration-neutral-400"
-          >
-            {profile.email}
-          </a>
-          {profile.links.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-neutral-300 underline decoration-neutral-700 underline-offset-4 hover:text-white hover:decoration-neutral-400"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
       </header>
 
-      <Section id="about" title="About">
-        <p className="max-w-prose text-sm leading-relaxed text-neutral-300">{profile.summary}</p>
-      </Section>
 
       <Section id="projects" title="Projects">
         <Timeline items={projects} />

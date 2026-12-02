@@ -8,8 +8,6 @@ Built with [Next.js](https://nextjs.org) (App Router), TypeScript and [Tailwind 
 
 All content lives in [`src/data/profile.ts`](src/data/profile.ts): name, role, contact links, skills, projects and education. The page layout is in [`src/app/page.tsx`](src/app/page.tsx).
 
-The Persian name is rendered inside `<bdi lang="fa" dir="rtl">` with the Vazirmatn font, so it shapes and orders correctly right-to-left without affecting the surrounding left-to-right layout.
-
 ## Local development
 
 Requires Node.js 20 or newer.

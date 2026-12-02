@@ -1,8 +1,7 @@
 export const profile = {
   name: "Parsa Mohammadi Heragh",
-  nameFa: "پارسا محمدی هراغ",
   role: "Aspiring Go (Golang) Backend Software Engineer",
-  tagline: "Final-year CS Student at University of Tabriz (Graduation 2027)",
+  tagline: "Final-year CS Student at Islamic Azad University of Tabriz (IAUT) · Graduation 2027",
   location: "Tabriz, Iran",
   email: "parsamohamadi@proton.me",
   links: [
@@ -13,18 +12,21 @@ export const profile = {
       display: "linkedin.com/in/parsamohammadiheragh",
     },
   ],
-  summary:
-    "I build backend systems in Go with a focus on reliability: correct concurrency, durable messaging, and observable services. Currently finishing my B.Sc. in Computer Science.",
   skills: [
     "Go (Golang)",
+    "C",
     "C++",
     "Python",
     "PostgreSQL",
     "Redis",
     "Docker",
+    "Docker Compose",
     "gRPC",
     "RabbitMQ",
     "Protocol Buffers (buf)",
+    "OpenTelemetry",
+    "Prometheus",
+    "golang-migrate",
     "Distributed Systems patterns",
   ],
 } as const;
@@ -62,7 +64,7 @@ export const education: readonly TimelineItem[] = [
   {
     marker: "2027",
     title: "B.Sc. in Computer Science",
-    subtitle: "University of Tabriz · Expected graduation 2027",
+    subtitle: "Islamic Azad University of Tabriz (IAUT) · Expected graduation 2027",
     description: "Final year of the undergraduate Computer Science program.",
   },
 ];
