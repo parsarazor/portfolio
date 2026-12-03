@@ -27,10 +27,14 @@ body {
   font-family: var(--font-sans);
 }
 
+/* Note: breakpoint units are rem, matching Tailwind's lg (64rem), so the
+   minimap visibility and the native-scrollbar rules always switch at the same
+   width even when the browser's default font size is zoomed. */
+
 /* Mobile / touch (iOS Safari): keep the native scroll indicator but let the OS
    render it as the thin dark-charcoal light-scheme variant instead of the bright
    gray one, so it recedes into the dark page. */
-@media (max-width: 1023px) {
+@media (max-width: 63.99rem) {
   :root,
   html,
   html.dark {
@@ -41,7 +45,7 @@ body {
 /* Desktop: lock dark color-scheme (prevents the OS Light Mode resize flash)
    and hide the native scrollbar so only the scroll minimap is visible.
    Scrolling itself stays fully native. */
-@media (min-width: 1024px) {
+@media (min-width: 64rem) {
   :root,
   html,
   html.dark {
