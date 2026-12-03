@@ -8,9 +8,10 @@ type SectionInfo = {
   label: string;
 };
 
-const MAX_TRACK_VH = 0.62;
-const MIN_SEGMENT_PX = 5;
-const GAP_PX = 7;
+const DASH_HEIGHT = 2.5;
+const GAP_PX = 8;
+const MIN_WIDTH = 5;
+const MAX_WIDTH = 28;
 
 export function ScrollIndicator() {
   const [sections, setSections] = useState<SectionInfo[]>([]);
@@ -44,15 +45,8 @@ export function ScrollIndicator() {
         return { top, height: el.offsetHeight, label };
       })
       .filter((s) => s.height > 0);
-    const trackMax = viewport * MAX_TRACK_VH;
-    const scale = (trackMax - GAP_PX * (infos.length - 1)) / docHeight;
-    setTrackHeight(
-      infos.reduce((acc, s) => acc + Math.max(MIN_SEGMENT_PX, s.height * scale), 0) +
-        GAP_PX * (infos.length - 1),
-    );
-    setSections(
-      infos.map((s) => ({ ...s, height: Math.max(MIN_SEGMENT_PX, s.height * scale) })),
-    );
+    setTrackHeight(infos.length * DASH_HEIGHT + GAP_PX * (infos.length - 1));
+    setSections(infos);
   }, []);
 
   useEffect(() => {
@@ -105,31 +99,35 @@ export function ScrollIndicator() {
   return (
     <nav
       aria-label="Page sections"
-      className="fixed right-[7px] top-1/2 z-40 hidden -translate-y-1/2 flex-col print:hidden sm:flex"
+      className="fixed right-[7px] top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end print:hidden sm:flex"
       style={{ height: trackHeight, gap: GAP_PX }}
     >
-      {sections.map((s, i) => (
-        <button
-          key={`${s.label}-${i}`}
-          type="button"
-          title={s.label}
-          aria-label={`Scroll to ${s.label}`}
-          aria-current={i === active}
-          onClick={() => jump(i)}
-          className="group flex cursor-pointer items-center"
-          style={{ height: s.height }}
-        >
-          <span
-            className="w-[13px] rounded-full transition-all duration-150 group-hover:w-[17px]"
-            style={{
-              height: Math.max(3, s.height),
-              background:
-                i === active ? "rgba(227, 218, 201, 0.9)" : "rgba(255, 255, 255, 0.12)",
-              width: i === active ? 17 : undefined,
-            }}
-          />
-        </button>
-      ))}
+      {sections.map((s, i) => {
+        const maxSection = Math.max(...sections.map((x) => x.height));
+        const width = MIN_WIDTH + (s.height / maxSection) * (MAX_WIDTH - MIN_WIDTH);
+        return (
+          <button
+            key={`${s.label}-${i}`}
+            type="button"
+            title={s.label}
+            aria-label={`Scroll to ${s.label}`}
+            aria-current={i === active}
+            onClick={() => jump(i)}
+            className="group flex cursor-pointer items-center justify-end"
+            style={{ height: DASH_HEIGHT + 6, marginBlock: -3 }}
+          >
+            <span
+              className="rounded-full transition-all duration-150 group-hover:opacity-100"
+              style={{
+                height: DASH_HEIGHT,
+                width,
+                background:
+                  i === active ? "rgba(227, 218, 201, 0.95)" : "rgba(255, 255, 255, 0.14)",
+              }}
+            />
+          </button>
+        );
+      })}
     </nav>
   );
 }
