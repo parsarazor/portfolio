@@ -3,7 +3,14 @@
 :root {
   --background: #0a0a0a;
   --foreground: #ededed;
-  color-scheme: dark;
+}
+
+/* Lock the root canvas dark so no white OS surface shows through during
+   rapid resizes or rubber-band overscroll when the OS is in Light Mode. */
+:root,
+html,
+body {
+  background-color: #0a0a0a;
 }
 
 @theme inline {
@@ -20,21 +27,40 @@ body {
   font-family: var(--font-sans);
 }
 
-html.dark {
-  color-scheme: dark;
+/* Note: breakpoint units are rem, matching Tailwind's lg (64rem), so the
+   minimap visibility and the native-scrollbar rules always switch at the same
+   width even when the browser's default font size is zoomed. */
+
+/* Mobile / touch (iOS Safari): keep the native scroll indicator but let the OS
+   render it as the thin dark-charcoal light-scheme variant instead of the bright
+   gray one, so it recedes into the dark page. */
+@media (max-width: 63.99rem) {
+  :root,
+  html,
+  html.dark {
+    color-scheme: light;
+  }
 }
 
-/* Native scrollbar hidden — the segmented scroll indicator replaces it visually.
+/* Desktop: lock dark color-scheme (prevents the OS Light Mode resize flash)
+   and hide the native scrollbar so only the scroll minimap is visible.
    Scrolling itself stays fully native. */
-::-webkit-scrollbar {
-  width: 0;
-  height: 0;
-  background: transparent;
-}
+@media (min-width: 64rem) {
+  :root,
+  html,
+  html.dark {
+    color-scheme: dark;
+  }
 
-@supports not selector(::-webkit-scrollbar) {
-  html {
+  html,
+  body {
     scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
   }
 }
 
