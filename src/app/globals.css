@@ -24,12 +24,29 @@ html.dark {
   color-scheme: dark;
 }
 
-html {
-  /* Standard scrollbar properties: on macOS these preserve the native overlay
-     scrollbar (thin, floating, auto-hiding); on Windows/Linux/Firefox they
-     render a thin dark scrollbar instead of the bright default. */
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+::-webkit-scrollbar {
+  width: 5px;
+  background: transparent;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+  }
 }
 
 ::selection {
