@@ -68,8 +68,12 @@ function ArchitectureDiagram() {
       <text x={530} y={211} textAnchor="middle" fill="#737373" fontSize={10.5} fontFamily="ui-monospace, monospace">
         traces across all services
       </text>
-      <line x1={390} y1={111} x2={495} y2={166} stroke="#404040" strokeWidth={1} strokeDasharray="3 4" />
-      <line x1={390} y1={441} x2={500} y2={230} stroke="#404040" strokeWidth={1} strokeDasharray="3 4" />
+      <path d="M390 111 H500 V170" fill="none" stroke="#404040" strokeWidth={1} strokeDasharray="3 4" />
+      <path d="M390 196 H440" fill="none" stroke="#404040" strokeWidth={1} strokeDasharray="3 4" />
+      <path d="M470 226 V441" fill="none" stroke="#404040" strokeWidth={1} strokeDasharray="3 4" />
+      <path d="M390 281 H470" fill="none" stroke="#404040" strokeWidth={1} strokeDasharray="3 4" />
+      <path d="M390 361 H470" fill="none" stroke="#404040" strokeWidth={1} strokeDasharray="3 4" />
+      <path d="M390 441 H470" fill="none" stroke="#404040" strokeWidth={1} strokeDasharray="3 4" />
 
       {/* lease notes */}
       <text x={30} y={500} fill="#525252" fontSize={10.5} fontFamily="ui-monospace, monospace">
