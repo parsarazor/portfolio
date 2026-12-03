@@ -168,23 +168,46 @@ export default function CaseStudy() {
       </Section>
 
       <Section title="Stress & chaos testing">
-        <ul className="flex flex-wrap gap-1.5">
-          {["[INSERT_THROUGHPUT]", "[INSERT_P99_LATENCY]", "[INSERT_CHAOS_WORKER_KILL]", "[INSERT_BROKER_RESTART]", "[INSERT_DB_FAILOVER]"].map(
-            (item) => (
-              <li
-                key={item}
-                className="rounded-md border border-dashed border-neutral-700 px-2 py-0.5 font-mono text-[11px] text-neutral-500"
-              >
-                {item}
-              </li>
-            ),
-          )}
-        </ul>
-        <p className="mt-4 max-w-prose text-sm leading-relaxed text-neutral-400">
-          Load and fault-injection results are being measured and will be published here — throughput under concurrent
-          tenants, p99 dispatch latency, and recovery behavior when workers are killed mid-job, the broker restarts, or
-          database connections drop.
+        <p className="max-w-prose text-xs leading-relaxed text-neutral-500">
+          Medians of three runs each, measured on a single-host Docker Compose setup (8-vCPU VM) with the benchmark
+          harness in <code className="font-mono">cmd/benchmark</code> — not multi-machine production numbers.
         </p>
+        <dl className="mt-5 space-y-4">
+          {[
+            {
+              term: "Throughput",
+              value: "143 jobs/s end-to-end",
+              detail: "sustained over 60 s windows with ~500 jobs outstanding across 20 tenants",
+            },
+            {
+              term: "Dispatch latency",
+              value: "p50 9.3 ms · p99 93.6 ms",
+              detail: "submission persistence to worker claim at a fixed 100 jobs/s; one run showed a transient ~10 s degradation, kept in the data",
+            },
+            {
+              term: "Worker-crash chaos",
+              value: "0 lost jobs · 0 duplicate executions",
+              detail: "3 × 4,000 jobs with repeated SIGKILL mid-execution; all expired leases reclaimed, recovery p50 ≈ 2.5 s after lease expiry",
+            },
+            {
+              term: "Broker restart",
+              value: "healthy in 8.2 s · 0 jobs lost",
+              detail: "every outage-created outbox row republished within 8.5 s of restart; nothing in flight left incomplete",
+            },
+            {
+              term: "PostgreSQL pause (5 s)",
+              value: "recovered in ≈ 25 ms",
+              detail: "first completion and submission after unpause; idempotent retries converged to exactly-once logical submission (container pause, not a failover)",
+            },
+          ].map((row) => (
+            <div key={row.term}>
+              <dt className="text-sm font-semibold text-bone">
+                {row.term} <span className="ml-2 font-mono text-xs font-normal text-neutral-200">{row.value}</span>
+              </dt>
+              <dd className="mt-1 max-w-prose text-sm leading-relaxed text-neutral-400">{row.detail}</dd>
+            </div>
+          ))}
+        </dl>
       </Section>
 
       <footer className="mt-20">

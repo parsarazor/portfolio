@@ -63,7 +63,11 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
             {project.results.map((result) => (
               <li
                 key={result}
-                className="rounded-md border border-dashed border-neutral-700 px-2 py-0.5 font-mono text-[11px] text-neutral-500"
+                className={
+                  result.startsWith("[INSERT")
+                    ? "rounded-md border border-dashed border-neutral-700 px-2 py-0.5 font-mono text-[11px] text-neutral-500"
+                    : "rounded-md border border-neutral-700 px-2 py-0.5 font-mono text-[11px] text-neutral-300"
+                }
               >
                 {result}
               </li>
