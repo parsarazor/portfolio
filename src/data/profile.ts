@@ -29,7 +29,7 @@ export const projects: readonly Project[] = [
     summary:
       "Reliable at-least-once execution for multi-tenant background jobs in Go: no lost jobs when workers crash, no dual-write failures between the database and the broker, no zombie workers overwriting live state.",
     results: ["143 jobs/s sustained end-to-end", "p99 dispatch latency 93.6 ms @ 100 jobs/s", "0 lost/duplicate jobs in 12,000-job SIGKILL chaos runs"],
-    techStack: ["Go", "gRPC", "PostgreSQL", "RabbitMQ", "OpenTelemetry", "Docker"],
+    techStack: ["Go", "gRPC", "PostgreSQL", "RabbitMQ", "OpenTelemetry", "Prometheus", "Docker"],
     architecture: [
       "Row locking (FOR UPDATE SKIP LOCKED)",
       "Transactional outbox",
@@ -48,7 +48,6 @@ export const projects: readonly Project[] = [
       "Per-IP rate limiting on public redirect and credential endpoints",
       "Click tracking with automated unit and integration tests",
     ],
-    results: ["[INSERT_BENCHMARK]"],
     techStack: ["Go", "Fiber", "PostgreSQL", "GORM", "JWT", "Docker"],
     href: "https://github.com/parsarazor/url-shortener",
   },
@@ -67,8 +66,7 @@ export const education: readonly EducationItem[] = [
     title: "B.Sc. in Computer Science",
     subtitle: "Islamic Azad University of Tabriz (IAUT)",
     details: [
-      "Relevant Coursework: Data Structures, Algorithms, Operating Systems, Database Systems, Computer Networks, Theory of Computation, Artificial Intelligence, Linear Algebra",
-      "GPA: [INSERT_GPA]",
+      "Relevant Coursework: Data Structures, Algorithms, Operating Systems, Database Systems, Computer Networks, Theory of Computation, Artificial Intelligence, Linear Algebra"
     ],
   },
 ];
