@@ -30,6 +30,8 @@
   .entry-title { font-size: 10pt; font-weight: 700; }
   .entry-title a { border-bottom: 0.4pt solid #ccc; }
   .entry-meta { font-size: 7.8pt; color: #777; font-style: italic; white-space: nowrap; }
+  .coursework { font-size: 8.0pt; letter-spacing: -0.005em; }
+  .entry-meta-inline { font-size: 7.8pt; color: #777; font-style: italic; font-weight: 400; }
   .tech { font-size: 8pt; color: #777; margin-top: 0.8mm; font-family: "SF Mono", Menlo, Consolas, monospace; }
   ul.bullets { margin-top: 1.4mm; list-style: none; }
   ul.bullets li { padding-left: 3.6mm; position: relative; margin-bottom: 0.7mm; }
@@ -69,8 +71,7 @@
 
   <div class="entry">
     <div class="entry-head">
-      <p class="entry-title"><a href="https://github.com/parsarazor/Distributed-Job-Scheduler">Distributed Job Scheduler</a></p>
-      <p class="entry-meta">github.com/parsarazor/Distributed-Job-Scheduler</p>
+      <p class="entry-title"><a href="https://github.com/parsarazor/Distributed-Job-Scheduler">Distributed Job Scheduler</a> <span class="entry-meta-inline">github.com/parsarazor/Distributed-Job-Scheduler</span></p>
     </div>
     <p class="tech">Go · gRPC · PostgreSQL · RabbitMQ · OpenTelemetry · Prometheus · Docker</p>
     <ul class="bullets">
@@ -84,22 +85,19 @@
 
   <div class="entry">
     <div class="entry-head">
-      <p class="entry-title"><a href="https://github.com/parsarazor/url-shortener">URL Shortener Service</a></p>
-      <p class="entry-meta">github.com/parsarazor/url-shortener</p>
+      <p class="entry-title"><a href="https://github.com/parsarazor/url-shortener">URL Shortener Service</a> <span class="entry-meta-inline">github.com/parsarazor/url-shortener</span></p>
     </div>
     <p class="tech">Go · Fiber · PostgreSQL · GORM · JWT · Docker</p>
     <ul class="bullets">
-      <li>RESTful URL shortener in Go structured with hexagonal architecture (ports &amp; adapters): domain use cases isolated from HTTP, database, and security adapters.</li>
-      <li>Concurrency-safe short-code generation: the database unique index catches collisions and generation retries with a new code on conflict.</li>
-      <li>JWT authentication with bcrypt password hashing and role-based access control (user/admin); per-IP rate limiting on public redirect and credential endpoints.</li>
-      <li>Click and visit tracking, automated unit and integration tests, and reproducible deployment with Docker Compose.</li>
+      <li>Built a versioned REST API (/api/v1) in Go using hexagonal architecture (ports &amp; adapters), isolating core domain use cases from Fiber HTTP, GORM/PostgreSQL, JWT/bcrypt, and short-code generator adapters.</li>
+      <li>Implemented concurrency-safe short-code generation backed by PostgreSQL unique indexes, HTTP 302 redirects with click tracking, JWT + bcrypt authentication with RBAC (user/admin), per-IP rate limiting, and proxy-aware IP handling (TRUSTED_PROXIES).</li>
+      <li>Automated production deployments with Docker Compose healthchecks (pg_isready) and an ordered one-shot migration service (with fail-fast admin seeding outside development), backed by unit, mock, and DB-integrated tests in GitHub Actions CI.</li>
     </ul>
   </div>
 
   <div class="entry">
     <div class="entry-head">
-      <p class="entry-title"><span class="placeholder">[PROJECT_3_TITLE]</span></p>
-      <p class="entry-meta"><span class="placeholder">[GITHUB_URL]</span></p>
+      <p class="entry-title"><span class="placeholder">[PROJECT_3_TITLE]</span> <span class="entry-meta-inline placeholder">[GITHUB_URL]</span></p>
     </div>
     <p class="tech"><span class="placeholder">[PROJECT_3_STACK]</span></p>
     <ul class="bullets">
@@ -113,7 +111,7 @@
 <section>
   <h2>Skills</h2>
   <p class="skill-line"><b>Languages:</b> Go (primary) · Python, C, C++ (academic)</p>
-  <p class="skill-line"><b>Data &amp; Messaging:</b> PostgreSQL, Redis, RabbitMQ</p>
+  <p class="skill-line"><b>Data &amp; Messaging:</b> PostgreSQL, RabbitMQ</p>
   <p class="skill-line"><b>APIs &amp; RPC:</b> gRPC, Protocol Buffers (buf), REST</p>
   <p class="skill-line"><b>Infrastructure &amp; Observability:</b> Docker, Linux, Git, OpenTelemetry, Prometheus</p>
 </section>
@@ -122,11 +120,10 @@
   <h2>Education</h2>
   <div class="entry">
     <div class="entry-head">
-      <p class="entry-title">B.Sc. in Computer Science</p>
-      <p class="entry-meta">Expected 2027</p>
+      <p class="entry-title">B.Sc. in Computer Science <span class="entry-meta-inline">Expected 2027</span></p>
     </div>
     <p>Islamic Azad University of Tabriz (IAUT) · GPA: <span class="placeholder">[INSERT_GPA]</span></p>
-    <p><b>Relevant Coursework:</b> Algorithms, Data Structures, Operating Systems, Database Systems, Computer Networks, Theory of Computation</p>
+    <p class="coursework"><b>Relevant Coursework:</b> Data Structures &amp; Algorithms, Operating Systems, Database Systems, Computer Networks, Theory of Computation</p>
   </div>
 </section>
 
