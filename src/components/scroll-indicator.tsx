@@ -114,7 +114,7 @@ export function ScrollIndicator() {
   return (
     <nav
       aria-label="Page sections"
-      className="fixed right-[7px] top-1/2 z-40 flex -translate-y-1/2 flex-col items-end print:hidden"
+      className="fixed right-[7px] top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end print:hidden lg:flex"
       style={{ height: trackHeight, gap: GAP_PX }}
     >
       {sections.map((s, i) => {
