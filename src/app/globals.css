@@ -4,6 +4,14 @@
   --background: #0a0a0a;
   --foreground: #ededed;
   color-scheme: dark;
+  background-color: #0a0a0a;
+}
+
+/* Lock the root canvas dark so no white OS surface shows through during
+   rapid resizes or rubber-band overscroll when the OS is in Light Mode. */
+html {
+  background-color: #0a0a0a;
+  color-scheme: dark;
 }
 
 @theme inline {
