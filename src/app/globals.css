@@ -57,3 +57,30 @@ html.dark {
 ::selection {
   background: rgb(255 255 255 / 0.15);
 }
+
+@keyframes enter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+[data-animate] {
+  --stagger: 0;
+  --delay: 85ms;
+  --start: 0ms;
+  animation: enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--start) + var(--stagger) * var(--delay));
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  [data-animate] {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

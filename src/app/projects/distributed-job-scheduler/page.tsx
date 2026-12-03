@@ -7,9 +7,9 @@ export const metadata: Metadata = {
     "Engineering case study: reliable at-least-once job execution with PostgreSQL row locking, the transactional outbox pattern, fencing tokens, and OpenTelemetry.",
 };
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({ title, stagger, children }: { title: string; stagger: number; children: React.ReactNode }) {
   return (
-    <section className="mt-12">
+    <section className="mt-12" data-animate style={{ "--stagger": stagger } as React.CSSProperties}>
       <h2 className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-bone">{title}</h2>
       <div className="mt-5">{children}</div>
     </section>
@@ -105,7 +105,7 @@ const tradeoffs = [
 export default function CaseStudy() {
   return (
     <main className="mx-auto max-w-2xl px-6 py-20 sm:py-28">
-      <Link href="/" className="font-mono text-xs text-neutral-500 transition-colors hover:text-neutral-200">
+      <div data-animate style={{ "--stagger": 0 } as React.CSSProperties}><Link href="/" className="font-mono text-xs text-neutral-500 transition-colors hover:text-neutral-200">
         ← back
       </Link>
 
@@ -123,8 +123,9 @@ export default function CaseStudy() {
           </a>
         </p>
       </header>
+      </div>
 
-      <Section title="Problem">
+      <Section title="Problem" stagger={1}>
         <div className="max-w-prose space-y-3 text-sm leading-relaxed text-neutral-300">
           <p>
             Multi-tenant background job execution sounds simple until the failure modes show up: two workers grabbing the
@@ -150,13 +151,13 @@ export default function CaseStudy() {
         </div>
       </Section>
 
-      <Section title="Architecture">
+      <Section title="Architecture" stagger={2}>
         <div className="rounded-lg border border-neutral-800/70 bg-neutral-950 p-4 sm:p-6">
           <ArchitectureDiagram />
         </div>
       </Section>
 
-      <Section title="Key trade-offs">
+      <Section title="Key trade-offs" stagger={3}>
         <div className="space-y-6">
           {tradeoffs.map((item) => (
             <div key={item.title}>
@@ -167,7 +168,7 @@ export default function CaseStudy() {
         </div>
       </Section>
 
-      <Section title="Stress & chaos testing">
+      <Section title="Stress & chaos testing" stagger={4}>
         <p className="max-w-prose text-xs leading-relaxed text-neutral-500">
           Medians of three runs each, measured on a single-host Docker Compose setup (8-vCPU VM) with the benchmark
           harness in <code className="font-mono">cmd/benchmark</code> — not multi-machine production numbers.

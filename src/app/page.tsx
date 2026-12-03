@@ -1,9 +1,24 @@
 import Link from "next/link";
 import { education, footerLinks, profile, projects, skillGroups } from "@/data/profile";
 
-function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
+function Section({
+  id,
+  title,
+  stagger,
+  children,
+}: {
+  id: string;
+  title: string;
+  stagger: number;
+  children: React.ReactNode;
+}) {
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className="mt-16">
+    <section
+      id={id}
+      aria-labelledby={`${id}-heading`}
+      className="mt-16"
+      data-animate
+      style={{ "--stagger": stagger } as React.CSSProperties}>
       <h2
         id={`${id}-heading`}
         className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-bone"
@@ -126,7 +141,7 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
 export default function Home() {
   return (
     <main className="mx-auto max-w-2xl px-6 py-20 sm:py-28">
-      <header>
+      <header data-animate style={{ "--stagger": 0 } as React.CSSProperties}>
         <h1 className="text-3xl font-semibold tracking-tight text-bone sm:text-4xl">{profile.name}</h1>
         <p className="mt-3 text-base text-neutral-200">{profile.role}</p>
         <p className="mt-2 max-w-prose text-sm leading-relaxed text-neutral-400">{profile.valueProp}</p>
@@ -134,7 +149,7 @@ export default function Home() {
 
       </header>
 
-      <Section id="projects" title="Projects">
+      <Section id="projects" title="Projects" stagger={1}>
         <ol className="relative border-l border-neutral-800">
           {projects.map((project) => (
             <li key={project.title} className="relative pb-12 pl-6 last:pb-0">
@@ -148,7 +163,7 @@ export default function Home() {
         </ol>
       </Section>
 
-      <Section id="skills" title="Skills">
+      <Section id="skills" title="Skills" stagger={2}>
         <div className="grid gap-6 sm:grid-cols-2">
           {skillGroups.map((group) => (
             <div key={group.title}>
@@ -168,7 +183,7 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section id="education" title="Education">
+      <Section id="education" title="Education" stagger={3}>
         <ol className="relative border-l border-neutral-800">
           {education.map((item) => (
             <li key={item.title} className="relative pl-6">
@@ -189,7 +204,7 @@ export default function Home() {
         </ol>
       </Section>
 
-      <footer className="mt-24">
+      <footer className="mt-24" data-animate style={{ "--stagger": 4 } as React.CSSProperties}>
         <hr className="border-0 border-t border-neutral-800/60" />
         <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs">
           {footerLinks.map((link) => (

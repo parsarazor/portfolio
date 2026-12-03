@@ -80,7 +80,7 @@ export type SkillGroup = {
 
 export const skillGroups: readonly SkillGroup[] = [
   { title: "Languages", skills: ["Go (primary)", "Python", "C", "C++"] },
-  { title: "Data & Messaging", skills: ["PostgreSQL", "Redis", "RabbitMQ"] },
+  { title: "Data & Messaging", skills: ["PostgreSQL", "RabbitMQ"] },
   { title: "APIs & RPC", skills: ["gRPC", "Protocol Buffers (buf)", "REST"] },
   { title: "Infrastructure & Observability", skills: ["Docker", "Linux", "Git", "OpenTelemetry", "Prometheus"] },
 ];
