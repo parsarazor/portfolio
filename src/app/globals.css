@@ -33,17 +33,17 @@ html.dark {
 }
 
 /* Native scrollbar hidden — the segmented scroll indicator replaces it visually.
-   Scrolling itself stays fully native. */
+   Scrolling itself stays fully native. `scrollbar-width: none` must sit at top
+   level (not only in the Firefox fallback): iOS Safari ignores ::-webkit-scrollbar
+   for the root scroller but honors the standard property (Safari 18.2+). */
+html {
+  scrollbar-width: none;
+}
+
 ::-webkit-scrollbar {
   width: 0;
   height: 0;
   background: transparent;
-}
-
-@supports not selector(::-webkit-scrollbar) {
-  html {
-    scrollbar-width: none;
-  }
 }
 
 ::selection {
