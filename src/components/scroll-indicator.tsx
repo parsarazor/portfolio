@@ -74,6 +74,10 @@ export function ScrollIndicator() {
       infos.forEach((s, i) => {
         if (pos >= s.top) idx = i;
       });
+      const doc = document.documentElement;
+      if (window.scrollY + window.innerHeight >= doc.scrollHeight - 2) {
+        idx = infos.length - 1;
+      }
       setActive(idx);
     };
     const schedule = () => {
