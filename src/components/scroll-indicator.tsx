@@ -6,6 +6,7 @@ type SectionInfo = {
   top: number;
   height: number;
   label: string;
+  el?: HTMLElement;
 };
 
 const DASH_HEIGHT = 2.5;
@@ -19,6 +20,7 @@ export function ScrollIndicator() {
   const [active, setActive] = useState(0);
   const sectionsRef = useRef<SectionInfo[]>([]);
   sectionsRef.current = sections;
+  const elementsRef = useRef<HTMLElement[]>([]);
 
   const measure = useCallback(() => {
     const main = document.querySelector("main");
@@ -29,8 +31,10 @@ export function ScrollIndicator() {
       setSections([]);
       return;
     }
-    const infos: SectionInfo[] = Array.from(main.children)
-      .filter((el): el is HTMLElement => el instanceof HTMLElement)
+    const elements = Array.from(main.children).filter(
+      (el): el is HTMLElement => el instanceof HTMLElement,
+    );
+    const infos: SectionInfo[] = elements
       .map((el) => {
         // offsetTop/offsetHeight ignore the entrance-animation transforms
         let top = 0;
@@ -44,7 +48,9 @@ export function ScrollIndicator() {
         if (el.tagName === "FOOTER") label = "Links";
         return { top, height: el.offsetHeight, label };
       })
+      .map((s, i) => ({ ...s, el: elements[i] }))
       .filter((s) => s.height > 0);
+    elementsRef.current = infos.map((s) => s.el!);
     setTrackHeight(infos.length * DASH_HEIGHT + GAP_PX * (infos.length - 1));
     setSections(infos);
   }, []);
@@ -96,6 +102,11 @@ export function ScrollIndicator() {
     if (!s) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: Math.max(0, s.top - 20), behavior: reduced ? "auto" : "smooth" });
+    const target = elementsRef.current[index];
+    if (target) {
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+    }
   }, []);
 
   if (!sections.length) return null;
