@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { profile } from "@/data/profile";
 import { ScrollIndicator } from "@/components/scroll-indicator";
-import { CursorTrail } from "@/components/cursor-trail";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -40,7 +39,6 @@ export default function RootLayout({
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         {children}
         <ScrollIndicator />
-        <CursorTrail />
       </body>
     </html>
   );
