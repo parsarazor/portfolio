@@ -19,8 +19,11 @@ export function ScrollIndicator() {
   const [trackHeight, setTrackHeight] = useState(0);
   const [active, setActive] = useState(0);
   const sectionsRef = useRef<SectionInfo[]>([]);
-  sectionsRef.current = sections;
   const elementsRef = useRef<HTMLElement[]>([]);
+
+  useEffect(() => {
+    sectionsRef.current = sections;
+  }, [sections]);
 
   const measure = useCallback(() => {
     const main = document.querySelector("main");
@@ -56,13 +59,14 @@ export function ScrollIndicator() {
   }, []);
 
   useEffect(() => {
-    measure();
+    const frame = requestAnimationFrame(measure);
     const onResize = () => measure();
     window.addEventListener("resize", onResize);
     window.addEventListener("load", measure);
     const observer = new ResizeObserver(measure);
     observer.observe(document.body);
     return () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("load", measure);
       observer.disconnect();
