@@ -132,7 +132,10 @@ function CodeBlock({ label, children }: { label: string; children: string }) {
   return (
     <figure>
       <figcaption className="font-mono text-[11px] uppercase tracking-wider text-neutral-500">{label}</figcaption>
-      <pre className="mt-2 overflow-x-auto rounded-lg border border-neutral-800/70 bg-neutral-950 p-4 font-mono text-[12px] leading-relaxed text-neutral-300">
+      <pre
+        tabIndex={0}
+        aria-label={label}
+        className="mt-2 overflow-x-auto rounded-lg border border-neutral-800/70 bg-neutral-950 p-4 font-mono text-[12px] leading-relaxed text-neutral-300">
         <code>{children}</code>
       </pre>
     </figure>
@@ -157,7 +160,11 @@ function Diagram({
   return (
     <figure>
       <figcaption className="font-mono text-[11px] uppercase tracking-wider text-neutral-500">{label}</figcaption>
-      <div className="mt-2 overflow-x-auto rounded-lg border border-neutral-800/70 bg-neutral-950 p-4">
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label={label}
+        className="mt-2 overflow-x-auto rounded-lg border border-neutral-800/70 bg-neutral-950 p-4">
         <Image src={src} alt={alt} width={width} height={height} className={`h-auto ${imgClassName}`} />
       </div>
     </figure>
