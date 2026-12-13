@@ -38,7 +38,6 @@
   ul.bullets li::before { content: "–"; position: absolute; left: 0.8mm; color: #999; }
   .skill-line { margin-bottom: 0.8mm; }
   .skill-line b { font-weight: 700; }
-  .placeholder { color: #1a1a1a; }
   footer p { font-size: 8.6pt; color: #333; }
 </style>
 </head>
@@ -79,7 +78,20 @@
       <li>Prevented dual-write failures between database and broker using PostgreSQL row locking (FOR UPDATE SKIP LOCKED) and the transactional outbox pattern.</li>
       <li>Protected against zombie workers and stale writes with fencing tokens and time-limited leases; failed jobs retry with exponential backoff and dead-letter after exhausting attempts.</li>
       <li>Authenticated multi-tenant gRPC API with per-tenant admission quotas; end-to-end OpenTelemetry tracing and Prometheus metrics across scheduler, publisher, and workers.</li>
-      <li>Validated reliability under multi-tenant stress and worker-crash chaos tests: 143 jobs/sec sustained end-to-end, p99 dispatch latency of 93.6 ms at 100 jobs/sec, and zero lost or duplicated jobs across 12,000 SIGKILL-chaos jobs.</li>
+      <li>Validated reliability under multi-tenant stress and worker-crash chaos tests: 143 jobs/sec end-to-end on a single 8-vCPU host, p99 dispatch latency of 93.6 ms at 100 jobs/sec, and zero lost or duplicated jobs across 12,000 SIGKILL-chaos jobs.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head">
+      <p class="entry-title"><a href="https://github.com/parsarazor/tuskell">Tuskell</a> <span class="entry-meta-inline">github.com/parsarazor/tuskell</span></p>
+    </div>
+    <p class="tech">Haskell · GHC · Tree-sitter · Graphviz · Docker</p>
+    <ul class="bullets">
+      <li>Compiler and interactive engine in Haskell for a custom .tsk language covering Sipser&rsquo;s Theory of Computation: lexer, parser, semantic analysis, and evaluator, with zero dependencies beyond GHC boot libraries.</li>
+      <li>Implemented classic constructions: NFA determinization, DFA/Mealy minimization, Thompson regex construction, GNFA state elimination, CFG-to-PDA conversion, Chomsky Normal Form, and CYK parsing.</li>
+      <li>Undecidable questions (EQ_TM, E_TM, CFG equivalence) and closure violations are compile-time errors with source-located diagnostics; PDA/TM runs use step limits and report timeouts as inconclusive, not as failures.</li>
+      <li>Language tooling: REPL, watch-mode diagnostics, Graphviz diagram output, tree-sitter grammar, VS Code and Zed extensions.</li>
     </ul>
   </div>
 
@@ -90,27 +102,16 @@
     <p class="tech">Go · Fiber · PostgreSQL · GORM · JWT · Docker</p>
     <ul class="bullets">
       <li>Built a versioned REST API (/api/v1) in Go using hexagonal architecture (ports &amp; adapters), isolating core domain use cases from Fiber HTTP, GORM/PostgreSQL, JWT/bcrypt, and short-code generator adapters.</li>
-      <li>Implemented concurrency-safe short-code generation backed by PostgreSQL unique indexes, HTTP 302 redirects with click tracking, JWT + bcrypt authentication with RBAC (user/admin), per-IP rate limiting, and proxy-aware IP handling (TRUSTED_PROXIES).</li>
+      <li>Short-code collisions are caught by a PostgreSQL unique index and retried with a fresh code; HTTP 302 redirects with click tracking, JWT + bcrypt authentication with RBAC (user/admin), per-IP rate limiting, and proxy-aware IP handling (TRUSTED_PROXIES).</li>
       <li>Automated production deployments with Docker Compose healthchecks (pg_isready) and an ordered one-shot migration service (with fail-fast admin seeding outside development), backed by unit, mock, and DB-integrated tests in GitHub Actions CI.</li>
     </ul>
   </div>
 
-  <div class="entry">
-    <div class="entry-head">
-      <p class="entry-title"><span class="placeholder">[PROJECT_3_TITLE]</span> <span class="entry-meta-inline placeholder">[GITHUB_URL]</span></p>
-    </div>
-    <p class="tech"><span class="placeholder">[PROJECT_3_STACK]</span></p>
-    <ul class="bullets">
-      <li><span class="placeholder">[PROJECT_3_BULLET_1 — engineering problem solved, with the concrete technique used]</span></li>
-      <li><span class="placeholder">[PROJECT_3_BULLET_2 — reliability / concurrency / data-consistency detail]</span></li>
-      <li><span class="placeholder">[PROJECT_3_BULLET_3 — measurable outcome or validation, with real numbers]</span></li>
-    </ul>
-  </div>
 </section>
 
 <section>
   <h2>Skills</h2>
-  <p class="skill-line"><b>Languages:</b> Go (primary) · Python, C, C++ (academic)</p>
+  <p class="skill-line"><b>Languages:</b> Go (primary) · Haskell · Python, C, C++ (academic)</p>
   <p class="skill-line"><b>Data &amp; Messaging:</b> PostgreSQL, RabbitMQ</p>
   <p class="skill-line"><b>APIs &amp; RPC:</b> gRPC, Protocol Buffers (buf), REST</p>
   <p class="skill-line"><b>Infrastructure &amp; Observability:</b> Docker, Linux, Git, OpenTelemetry, Prometheus</p>
