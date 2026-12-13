@@ -39,6 +39,19 @@ export const projects: readonly Project[] = [
     href: "https://github.com/parsarazor/Distributed-Job-Scheduler",
   },
   {
+    title: "Tuskell",
+    summary:
+      "A compiler and interactive engine written in Haskell for a custom .tsk language covering the Theory of Computation (Sipser): build, test, minimize, trace, and visualize DFAs, NFAs, Mealy machines, regexes, CFGs, PDAs, and Turing machines.",
+    bullets: [
+      "Full compiler pipeline — lexer, parser, semantic analysis with undecidability checks, evaluator — with zero external dependencies beyond GHC boot libraries",
+      "Automata algorithms: NFA determinization, DFA minimization, GNFA state elimination to regex, Mealy composition, CFG-to-PDA conversion, Chomsky Normal Form",
+      "Decidability-aware execution: step limits and timeouts separate inconclusive results from real failures in test reporting",
+      "Language tooling: interactive REPL, watch-mode diagnostics, Graphviz visualization, tree-sitter grammar, VS Code & Zed extensions",
+    ],
+    techStack: ["Haskell", "GHC", "Tree-sitter", "Graphviz", "Docker"],
+    href: "https://github.com/parsarazor/tuskell",
+  },
+  {
     title: "URL Shortener",
     summary:
       "RESTful URL shortener in Go built around hexagonal architecture (ports & adapters): domain use cases stay isolated from HTTP, database, and security adapters.",
@@ -77,7 +90,7 @@ export type SkillGroup = {
 };
 
 export const skillGroups: readonly SkillGroup[] = [
-  { title: "Languages", skills: ["Go (primary)", "Python", "C", "C++"] },
+  { title: "Languages", skills: ["Go (primary)", "Haskell", "Python", "C", "C++"] },
   { title: "Data & Messaging", skills: ["PostgreSQL", "RabbitMQ"] },
   { title: "APIs & RPC", skills: ["gRPC", "Protocol Buffers (buf)", "REST"] },
   { title: "Infrastructure & Observability", skills: ["Docker", "Linux", "Git", "OpenTelemetry", "Prometheus"] },
