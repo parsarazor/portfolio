@@ -28,7 +28,7 @@ export const projects: readonly Project[] = [
     title: "Distributed Job Scheduler",
     summary:
       "Reliable at-least-once execution for multi-tenant background jobs in Go: no lost jobs when workers crash, no dual-write failures between the database and the broker, no zombie workers overwriting live state.",
-    results: ["143 jobs/s sustained end-to-end", "p99 dispatch latency 93.6 ms @ 100 jobs/s", "0 lost/duplicate jobs in 12,000-job SIGKILL chaos runs"],
+    results: ["143 jobs/s end-to-end on one 8-vCPU host", "p99 dispatch latency 93.6 ms @ 100 jobs/s", "0 lost/duplicate jobs in 12,000-job SIGKILL chaos runs"],
     techStack: ["Go", "gRPC", "PostgreSQL", "RabbitMQ", "OpenTelemetry", "Prometheus", "Docker"],
     architecture: [
       "Row locking (FOR UPDATE SKIP LOCKED)",
@@ -40,6 +40,7 @@ export const projects: readonly Project[] = [
   },
   {
     title: "Tuskell",
+    slug: "tuskell",
     summary:
       "A compiler and interactive engine written in Haskell for a custom .tsk language covering the Theory of Computation (Sipser): build, test, minimize, trace, and visualize DFAs, NFAs, Mealy machines, regexes, CFGs, PDAs, and Turing machines.",
     bullets: [
@@ -56,7 +57,7 @@ export const projects: readonly Project[] = [
     summary:
       "RESTful URL shortener in Go built around hexagonal architecture (ports & adapters): domain use cases stay isolated from HTTP, database, and security adapters.",
     bullets: [
-      "Concurrency-safe short codes: the database unique index catches collisions and generation retries with a new code",
+      "Short-code collisions are caught by the database unique index and retried with a fresh code",
       "JWT authentication, bcrypt password hashing, role-based access control",
       "Per-IP rate limiting on public redirect and credential endpoints",
       "Click tracking with automated unit and integration tests",
